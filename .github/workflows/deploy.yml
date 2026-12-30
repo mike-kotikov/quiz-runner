@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# Retrigger Pages deploy after repository Actions secrets were added.
 on:
   push:
     branches: ['main']
