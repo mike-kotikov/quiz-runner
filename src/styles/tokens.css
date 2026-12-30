@@ -1,0 +1,22 @@
+:root {
+  --bg: #f3eee6;
+  --bg-elevated: #fffaf4;
+  --text: #2c2438;
+  --muted: #6d6178;
+  --accent: #d6336c;
+  --accent-ink: #fffaf4;
+  --accent-2: #1b7f74;
+  --danger: #c44732;
+  --ok: #2b8a57;
+  --card: #fffaf4;
+  --line: #d9cbbd;
+  --reveal: #e5f4ec;
+  --reveal-ink: #1d4a38;
+  --error-bg: #fde8e2;
+  --error-ink: #8a2f22;
+  --media-frame: #241c30;
+  --overlay: rgb(44 36 56 / 42%);
+  --shadow: 0 16px 36px rgb(70 48 32 / 12%);
+  --radius: 24px;
+  --font: "Trebuchet MS", "Segoe UI", sans-serif;
+}

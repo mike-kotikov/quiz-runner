@@ -1,0 +1,36 @@
+.auth-reconnect {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 28rem;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.auth-reconnect .ui-button {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 1.05rem;
+}
+
+.auth-reconnect-error {
+  color: var(--error-ink);
+  font-size: 0.95rem;
+}
+
+.auth-stage-message {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  max-width: 32rem;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}

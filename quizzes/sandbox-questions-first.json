@@ -1,0 +1,34 @@
+{
+  "id": "sandbox-questions-first",
+  "title": "Песочница: сначала вопросы",
+  "theme": "party",
+  "rounds": [
+    {
+      "id": "r1",
+      "title": "Пачка",
+      "sequence": "questionsFirst",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": { "text": "Первый вопрос пачки" },
+          "answer": {
+            "mode": "reveal",
+            "reveal": { "text": "Ответ на первый" }
+          }
+        },
+        {
+          "id": "q2",
+          "prompt": { "text": "Второй вопрос пачки: сколько будет 1 + 1?" },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              { "id": "a", "text": "2", "correct": true },
+              { "id": "b", "text": "11", "correct": false }
+            ],
+            "reveal": { "text": "2" }
+          }
+        }
+      ]
+    }
+  ]
+}

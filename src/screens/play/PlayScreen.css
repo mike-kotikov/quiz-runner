@@ -1,0 +1,60 @@
+.play-screen {
+  height: 100dvh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.play-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.play-header h1 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.play-home {
+  flex: none;
+  min-height: 48px;
+  padding: 0 18px;
+  font-size: 1rem;
+}
+
+.play-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.play-controls .ui-button {
+  min-height: 56px;
+  min-width: 140px;
+  padding: 0 18px;
+  font-size: 1rem;
+}
+
+.play-back {
+  justify-self: start;
+}
+
+.play-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.play-repeat {
+  flex: none;
+}
+
+.play-advance {
+  justify-self: end;
+}

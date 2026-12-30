@@ -1,0 +1,25 @@
+.ui-button {
+  min-height: 64px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.ui-button-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.ui-button-ghost {
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--line);
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

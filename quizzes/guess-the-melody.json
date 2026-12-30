@@ -1,0 +1,1859 @@
+{
+  "id": "guess-the-melody",
+  "title": "Угадай мелодию",
+  "rounds": [
+    {
+      "id": "r1",
+      "title": "Разминка - назови исполнителя и песню",
+      "questions": [
+        {
+          "id": "q1",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4XfI7M5gLwEY84gYiH4RDD",
+              "kind": "audio",
+              "startSec": 58
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "The Neighbourhood - Devil's Advocate",
+              "media": {
+                "src": "https://open.spotify.com/track/4XfI7M5gLwEY84gYiH4RDD",
+                "kind": "audio",
+                "startSec": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/35lpxWQI7oEolgnoJM1yy7",
+              "kind": "audio",
+              "startSec": 28
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Intelligency - MHCK",
+              "media": {
+                "src": "https://open.spotify.com/track/35lpxWQI7oEolgnoJM1yy7",
+                "kind": "audio",
+                "startSec": 28
+              }
+            }
+          }
+        },
+        {
+          "id": "q12",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/7so0lgd0zP2Sbgs2d7a1SZ",
+              "kind": "audio",
+              "startSec": 38
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Lady Gaga, Bruno Mars - Die With A Smile",
+              "media": {
+                "src": "https://open.spotify.com/track/7so0lgd0zP2Sbgs2d7a1SZ",
+                "kind": "audio",
+                "startSec": 45
+              }
+            }
+          }
+        },
+        {
+          "id": "q14",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2kRFrWaLWiKq48YYVdGcm8",
+              "kind": "audio",
+              "startSec": 74
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Radiohead - Everything In Its Right Place",
+              "media": {
+                "src": "https://open.spotify.com/track/2kRFrWaLWiKq48YYVdGcm8",
+                "kind": "audio",
+                "startSec": 49
+              }
+            }
+          }
+        },
+        {
+          "id": "q16",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0Ui05Ov0s4PnRc4JI3Pilg",
+              "kind": "audio",
+              "startSec": 43
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "The Cardigans - My Favourite Game",
+              "media": {
+                "src": "https://open.spotify.com/track/0Ui05Ov0s4PnRc4JI3Pilg",
+                "kind": "audio",
+                "startSec": 55
+              }
+            }
+          }
+        },
+        {
+          "id": "q19",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2xLRN8pe0Ms5rcU2Ly0D8S",
+              "kind": "audio",
+              "startSec": 121
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "T-Fest - Окно",
+              "media": {
+                "src": "https://open.spotify.com/track/2xLRN8pe0Ms5rcU2Ly0D8S",
+                "kind": "audio",
+                "startSec": 29
+              }
+            }
+          }
+        },
+        {
+          "id": "q28",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3K4HG9evC7dg3N0R9cYqk4",
+              "kind": "audio",
+              "startSec": 30
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Linkin Park - One Step Closer",
+              "media": {
+                "src": "https://open.spotify.com/track/3K4HG9evC7dg3N0R9cYqk4",
+                "kind": "audio",
+                "startSec": 44
+              }
+            }
+          }
+        },
+        {
+          "id": "q38",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/5UBfLYnkImP1RKMMy4TGs8",
+              "kind": "audio",
+              "startSec": 47
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "PinkPantheress - Stateside",
+              "media": {
+                "src": "https://open.spotify.com/track/5UBfLYnkImP1RKMMy4TGs8",
+                "kind": "audio",
+                "startSec": 62
+              }
+            }
+          }
+        },
+        {
+          "id": "q41",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4KENv5axsieQEuoduZjm6h",
+              "kind": "audio",
+              "startSec": 34
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Max Korzh - Amsterdam",
+              "media": {
+                "src": "https://open.spotify.com/track/4KENv5axsieQEuoduZjm6h",
+                "kind": "audio",
+                "startSec": 45
+              }
+            }
+          }
+        },
+        {
+          "id": "q50",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4Madyc0e7wYv1W8KllxuS8",
+              "kind": "audio",
+              "startSec": 52
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "MIA BOYKA - ЭКСПОНАТ",
+              "media": {
+                "src": "https://open.spotify.com/track/4Madyc0e7wYv1W8KllxuS8",
+                "kind": "audio",
+                "startSec": 17
+              }
+            }
+          }
+        },
+        {
+          "id": "q55",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/5d7COB7tw3BTAfZ9cdD2w0",
+              "kind": "audio",
+              "startSec": 81
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Даня Милохин, Николай Басков - Дико тусим",
+              "media": {
+                "src": "https://open.spotify.com/track/5d7COB7tw3BTAfZ9cdD2w0",
+                "kind": "audio",
+                "startSec": 4
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Угадай исполнителя - назови исполнителя",
+      "questions": [
+        {
+          "id": "q5",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2aPTvyE09vUCRwVvj0I8WK",
+              "kind": "audio",
+              "startSec": 44
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "A$AP Rocky",
+              "media": {
+                "src": "https://open.spotify.com/track/2aPTvyE09vUCRwVvj0I8WK",
+                "kind": "audio",
+                "startSec": 55
+              }
+            }
+          }
+        },
+        {
+          "id": "q10",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3qhlB30KknSejmIvZZLjOD",
+              "kind": "audio",
+              "startSec": 29
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Djo",
+              "media": {
+                "src": "https://open.spotify.com/track/3qhlB30KknSejmIvZZLjOD",
+                "kind": "audio",
+                "startSec": 35
+              }
+            }
+          }
+        },
+        {
+          "id": "q11",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2IWtloZYQDcP8Ashwx8QEF",
+              "kind": "audio",
+              "startSec": 80
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Phantogram",
+              "media": {
+                "src": "https://open.spotify.com/track/2IWtloZYQDcP8Ashwx8QEF",
+                "kind": "audio",
+                "startSec": 85
+              }
+            }
+          }
+        },
+        {
+          "id": "q13",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/5KGbRvZyVyKP2AEJMHErB4",
+              "kind": "audio",
+              "startSec": 30
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Arctic Monkeys",
+              "media": {
+                "src": "https://open.spotify.com/track/5KGbRvZyVyKP2AEJMHErB4",
+                "kind": "audio",
+                "startSec": 43
+              }
+            }
+          }
+        },
+        {
+          "id": "q17",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3AVrVz5rK8Hrqo9YGiVGN5",
+              "kind": "audio",
+              "startSec": 106
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Cigarretes After Sex",
+              "media": {
+                "src": "https://open.spotify.com/track/3AVrVz5rK8Hrqo9YGiVGN5",
+                "kind": "audio",
+                "startSec": 118
+              }
+            }
+          }
+        },
+        {
+          "id": "q20",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/5Z8YDahqRCzMQRwKZPk5dC",
+              "kind": "audio",
+              "startSec": 64
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Big Baby Tape, kizaru",
+              "media": {
+                "src": "https://open.spotify.com/track/5Z8YDahqRCzMQRwKZPk5dC",
+                "kind": "audio",
+                "startSec": 98
+              }
+            }
+          }
+        },
+        {
+          "id": "q25",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3Jnxngdff0lVu2rza1GVx6",
+              "kind": "audio",
+              "startSec": 25
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Black Sabbath",
+              "media": {
+                "src": "https://open.spotify.com/track/3Jnxngdff0lVu2rza1GVx6",
+                "kind": "audio",
+                "startSec": 35
+              }
+            }
+          }
+        },
+        {
+          "id": "q27",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0SFZ2bE1hVX3k5tECWziYm",
+              "kind": "audio",
+              "startSec": 45
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Julio Iglesias",
+              "media": {
+                "src": "https://open.spotify.com/track/0SFZ2bE1hVX3k5tECWziYm",
+                "kind": "audio",
+                "startSec": 66
+              }
+            }
+          }
+        },
+        {
+          "id": "q31",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2anAfh3q2myCF0itj0v3Tf",
+              "kind": "audio",
+              "startSec": 67
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Сироткин",
+              "media": {
+                "src": "https://open.spotify.com/track/2anAfh3q2myCF0itj0v3Tf",
+                "kind": "audio",
+                "startSec": 93
+              }
+            }
+          }
+        },
+        {
+          "id": "q39",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/1EGXtlhiC3yxe8cuaUtUdC",
+              "kind": "audio",
+              "startSec": 33
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Panic! at the Disco",
+              "media": {
+                "src": "https://open.spotify.com/track/1EGXtlhiC3yxe8cuaUtUdC",
+                "kind": "audio",
+                "startSec": 45
+              }
+            }
+          }
+        },
+        {
+          "id": "q42",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/7DdXf9x75iEVCHWfoRwRuR",
+              "kind": "audio",
+              "startSec": 40
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "alt-J",
+              "media": {
+                "src": "https://open.spotify.com/track/7DdXf9x75iEVCHWfoRwRuR",
+                "kind": "audio",
+                "startSec": 77
+              }
+            }
+          }
+        },
+        {
+          "id": "q45",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/42VsgItocQwOQC3XWZ8JNA",
+              "kind": "audio",
+              "startSec": 9
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Travis Scott, Playboi Carti",
+              "media": {
+                "src": "https://open.spotify.com/track/42VsgItocQwOQC3XWZ8JNA",
+                "kind": "audio",
+                "startSec": 22
+              }
+            }
+          }
+        },
+        {
+          "id": "q49",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/1tb8hPiXorIxJG60ioVX38",
+              "kind": "audio",
+              "startSec": 68
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Смешарики",
+              "media": {
+                "src": "https://open.spotify.com/track/1tb8hPiXorIxJG60ioVX38",
+                "kind": "audio",
+                "startSec": 77
+              }
+            }
+          }
+        },
+        {
+          "id": "q56",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0omBpVWDkToeYFIzG02YJu",
+              "kind": "audio",
+              "startSec": 22
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "SQWOZ BAB",
+              "media": {
+                "src": "https://open.spotify.com/track/0omBpVWDkToeYFIzG02YJu",
+                "kind": "audio",
+                "startSec": 34
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Угадай правильного исполнителя - выбери настоящего исполнителя трека",
+      "questions": [
+        {
+          "id": "q2",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2SGyf0hCuB81F85cHXuRjl",
+              "kind": "audio",
+              "startSec": 35
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Sports",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "The Flints",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Royel Otis",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Balu Brigada",
+                "correct": true
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/2SGyf0hCuB81F85cHXuRjl",
+                "kind": "audio",
+                "startSec": 59
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4KcH1ZRV2W1q7Flq0QqC76",
+              "kind": "audio",
+              "startSec": 30
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The Dickies",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "The Undertones",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Ramones",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "Screeching Weasel",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/4KcH1ZRV2W1q7Flq0QqC76",
+                "kind": "audio",
+                "startSec": 33
+              }
+            }
+          }
+        },
+        {
+          "id": "q6",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0dUSYynpQkugfJ6Ic4LVKU",
+              "kind": "audio",
+              "startSec": 16
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Roxxy",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "GORILLA GLUE",
+                "correct": true
+              },
+              {
+                "id": "c",
+                "text": "ALBAK52",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Maladoy Prince",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/0dUSYynpQkugfJ6Ic4LVKU",
+                "kind": "audio",
+                "startSec": 29
+              }
+            }
+          }
+        },
+        {
+          "id": "q21",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3NjAwkM75GH3cvfV9zRtv8",
+              "kind": "audio",
+              "startSec": 5
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Whole Lotta Swag",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "Aarne",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "BUSHIDO ZHO",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "OG Buda",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/3NjAwkM75GH3cvfV9zRtv8",
+                "kind": "audio",
+                "startSec": 14
+              }
+            }
+          }
+        },
+        {
+          "id": "q22",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3fvTuOnHeSB2OGXNqsmVnd",
+              "kind": "audio",
+              "startSec": 64
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "VILLIAN",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "madk1d",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Voskresenskii",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "Scally Milano",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/3fvTuOnHeSB2OGXNqsmVnd",
+                "kind": "audio",
+                "startSec": 12
+              }
+            }
+          }
+        },
+        {
+          "id": "q26",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4BP3uh0hFLFRb5cjsgLqDh",
+              "kind": "audio",
+              "startSec": 33
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Creedence Clearwater Revival",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "text": "Lynyrd Skynyrd",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "The Rolling Stones",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Journey",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/4BP3uh0hFLFRb5cjsgLqDh",
+                "kind": "audio",
+                "startSec": 47
+              }
+            }
+          }
+        },
+        {
+          "id": "q30",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/4QxDOjgpYtQDxxbWPuEJOy",
+              "kind": "audio",
+              "startSec": 7
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nat King Cole",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "text": "Frank Sinatra",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Dean Martin",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Bing Crosby",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/4QxDOjgpYtQDxxbWPuEJOy",
+                "kind": "audio",
+                "startSec": 34
+              }
+            }
+          }
+        },
+        {
+          "id": "q35",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2B664ulJSVBd6B8SAY3Wux",
+              "kind": "audio",
+              "startSec": 52
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Royel Otis",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "text": "Malcolm Todd",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "ROLE MODEL",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Balu Brigada",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/2B664ulJSVBd6B8SAY3Wux",
+                "kind": "audio",
+                "startSec": 12
+              }
+            }
+          }
+        },
+        {
+          "id": "q44",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/7GX5flRQZVHRAGd6B4TmDO",
+              "kind": "audio",
+              "startSec": 25
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Juice WRLD",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "XXXtentacion",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Lil Peep",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "Lil Uzi Vert",
+                "correct": true
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/7GX5flRQZVHRAGd6B4TmDO",
+                "kind": "audio",
+                "startSec": 25
+              }
+            }
+          }
+        },
+        {
+          "id": "q57",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/73qiVuVU7fGQfw8M8DhZG3",
+              "kind": "audio",
+              "startSec": 99
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ramil",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "Konfuz",
+                "correct": true
+              },
+              {
+                "id": "c",
+                "text": "ANDRO",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "HammAli & Navai",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/73qiVuVU7fGQfw8M8DhZG3",
+                "kind": "audio",
+                "startSec": 11
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "title": "Угадай продолжение песни - выбери правильное продолжение текста песни",
+      "hideClipLadder": true,
+      "questions": [
+        {
+          "id": "q32",
+          "prompt": {
+            "text": "Приходи ко мне на концик, захвати с собой подруг\nНо это ничего не значит, я знаю, что ты их круче\nИх круче, я знаю, ты их круче\nКогда идём мы в клуб, на нас смотрят все и ...",
+            "media": {
+              "src": "https://open.spotify.com/track/4bt7RdJMUicjOED9A5Div1",
+              "kind": "audio",
+              "startSec": 117,
+              "endSec": 132
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "трутся",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "прутся",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "жмутся",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "дуются",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/4bt7RdJMUicjOED9A5Div1",
+                "kind": "audio",
+                "startSec": 131
+              }
+            }
+          }
+        },
+        {
+          "id": "q40",
+          "prompt": {
+            "text": "Вот, гляди в мои глаза, Мона Лиза\nТопи меня вода водопада\nMi scusi, guten tag, Joe le taxi\nОставлю след на ...",
+            "media": {
+              "src": "https://open.spotify.com/track/2AT7Ls8a7dkyp7TwcJIdPV",
+              "kind": "audio",
+              "startSec": 59,
+              "endSec": 73
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "сорванном крокусе",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "западном корпусе",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "северном полюсе",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "ржавом автобусе",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/2AT7Ls8a7dkyp7TwcJIdPV",
+                "kind": "audio",
+                "startSec": 68
+              }
+            }
+          }
+        },
+        {
+          "id": "q51",
+          "prompt": {
+            "text": "Тренболон колю в очко, чтобы стать большим-большим качком\nВ дверной проём вхожу бочком, люблю ...",
+            "media": {
+              "src": "https://open.spotify.com/track/1pUYhVL4Z3VRWaV7U9OLRG",
+              "kind": "audio",
+              "startSec": 4,
+              "endSec": 10
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "оладьи с кабачком",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "пельмени с чесноком",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "печеньки с молочком",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "орехи с творожком",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/1pUYhVL4Z3VRWaV7U9OLRG",
+                "kind": "audio",
+                "startSec": 4
+              }
+            }
+          }
+        },
+        {
+          "id": "q53",
+          "prompt": {
+            "text": "А может просто негром стать?\nНегром черной обезьянкой ...",
+            "media": {
+              "src": "https://open.spotify.com/track/4q54MjLszCJlGpTWOzsdFZ",
+              "kind": "audio",
+              "startSec": 81,
+              "endSec": 85
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "прыгать за бананами",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "ууу",
+                "correct": true
+              },
+              {
+                "id": "c",
+                "text": "прыгать по пальмам",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "вонючим негром стать",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/4q54MjLszCJlGpTWOzsdFZ",
+                "kind": "audio",
+                "startSec": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "q54",
+          "prompt": {
+            "text": "Хорошие пельмени это очень очень вкусно\nНа самом деле, рецепт простой: ...",
+            "media": {
+              "src": "https://open.spotify.com/track/1P7DkYbbIKouPcFe6SK8ob",
+              "kind": "audio",
+              "startSec": 7,
+              "endSec": 11
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "много мяса, мало теста",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "text": "больше фарша, меньше теста",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "много мяса, лука, перца",
+                "correct": false
+              },
+              {
+                "id": "d",
+                "text": "много мяса, мало лука",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/1P7DkYbbIKouPcFe6SK8ob",
+                "kind": "audio",
+                "startSec": 7
+              }
+            }
+          }
+        },
+        {
+          "id": "q59",
+          "prompt": {
+            "text": "Я хочу себе лицо как у Уиллема Дэфо\nЯ хочу гладкое лицо, как у Уиллема Дэфо\nЯ хочу себе лицо, как у Уиллема Дэфо\nЯ хочу ...",
+            "media": {
+              "src": "https://open.spotify.com/track/7wIeCl9aqbra6O2D9fGygg",
+              "kind": "audio",
+              "startSec": 0,
+              "endSec": 10
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "странное лицо, как у Уиллема Дэфо",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "мягкое лицо, как у Уиллема Дэфо",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "старое лицо, как у Уиллема Дэфо",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "гладкое яйцо, как у Уиллема Дэфо",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/7wIeCl9aqbra6O2D9fGygg",
+                "kind": "audio",
+                "startSec": 7
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "title": "Песни задом наперед - распознай песню и назови ее исполнителя",
+      "questions": [
+        {
+          "id": "q36",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1wQDuSpcjJaLwv0XWJwav3PeZMTNo9PNr/view",
+              "kind": "audio",
+              "startSec": 84,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Kendrick Lamar - Money Trees",
+              "media": {
+                "src": "https://open.spotify.com/track/2Hkacx807S5l1VbSFoPbfW",
+                "kind": "audio",
+                "startSec": 103
+              }
+            }
+          }
+        },
+        {
+          "id": "q48",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1TV7DMiZAAuXwe9Jvb1ulaVcKDKBczkSL/view",
+              "kind": "audio",
+              "startSec": 50,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Дискотека Авария - Пей Пиво",
+              "media": {
+                "src": "https://open.spotify.com/track/1oqeNc5TbDl3ffuPwg0vJr",
+                "kind": "audio",
+                "startSec": 14
+              }
+            }
+          }
+        },
+        {
+          "id": "q52",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1wXdPGaSSur6IKwa61sz4mzuIOx89OVEA/view",
+              "kind": "audio",
+              "startSec": 20,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "BIFFGUYZ - Я тебя бум бум бум",
+              "media": {
+                "src": "https://open.spotify.com/track/3rDt7ySBO4sBvAkoyYMnd0",
+                "kind": "audio",
+                "startSec": 7
+              }
+            }
+          }
+        },
+        {
+          "id": "q58",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1thqWCl8UzvxKXF9AX2u-wB4s22he3quo/view",
+              "kind": "audio",
+              "startSec": 140,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Пошлая Молли, Eldzhey - Дом Периньон",
+              "media": {
+                "src": "https://open.spotify.com/track/0i8YObgqnjZYoYJOQbwLHq",
+                "kind": "audio",
+                "startSec": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "q60",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1WkRLdnuJXPpxq_ltq61tni-6Q-sw3b3b/view",
+              "kind": "audio",
+              "startSec": 133,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "MORGENSHTERN, Eldzhey - Cadillac",
+              "media": {
+                "src": "https://open.spotify.com/track/3aVNCtmLR9BSgFALSySejF",
+                "kind": "audio",
+                "startSec": 22
+              }
+            }
+          }
+        },
+        {
+          "id": "q61",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1KNNs5dvpldSE_4WLHnDbUeikGIrg9gRe/view",
+              "kind": "audio",
+              "startSec": 175,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Ariana Grande - yes, and?",
+              "media": {
+                "src": "https://open.spotify.com/track/5D34wRmbFS29AjtTOP2QJe",
+                "kind": "audio",
+                "startSec": 80
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r6",
+      "title": "Угадай трек по минусу - распознай песню и назови ее исполнителя",
+      "questions": [
+        {
+          "id": "q9",
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1z0nMRE_q4RXWljkUab4ClRYOa95n78mf/view",
+              "kind": "audio",
+              "startSec": 70,
+              "clipDurationSec": 5
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Harry Styles - Aperture",
+              "media": {
+                "src": "https://open.spotify.com/track/1sA1DhT0bLyeICf8NalPS7",
+                "kind": "audio",
+                "startSec": 120
+              }
+            }
+          }
+        },
+        {
+          "id": "q23",
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/16LcQ7DA1qitnJQYgK25gPvidkKUig4sF/view",
+              "kind": "audio",
+              "startSec": 27
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Icegergert - Не виновен",
+              "media": {
+                "src": "https://open.spotify.com/track/2WeDu0QB8FlNel61v1VnoG",
+                "kind": "audio",
+                "startSec": 41
+              }
+            }
+          }
+        },
+        {
+          "id": "q24",
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0KcPTb6CXh8qWtyGaFczeg",
+              "kind": "audio",
+              "startSec": 178
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Led Zeppelin - Stairway to Heaven",
+              "media": {
+                "src": "https://open.spotify.com/track/5CQ30WqJwcep0pYcV4AMNc",
+                "kind": "audio",
+                "startSec": 402
+              }
+            }
+          }
+        },
+        {
+          "id": "q29",
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1xSpUsZrPZSbx7l5Iq_k_TXlDUQr3B_0u/view",
+              "kind": "audio",
+              "startSec": 28
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "bbno$ - 1-800",
+              "media": {
+                "src": "https://open.spotify.com/track/3mPAhyYswPqr9dCTAdCqyV",
+                "kind": "audio",
+                "startSec": 87
+              }
+            }
+          }
+        },
+        {
+          "id": "q33",
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/1oGv-JA2fHhjmTIHr1SAy6pYEpRy1jniM/view",
+              "kind": "audio",
+              "startSec": 44
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Bad Bunny - MONACO",
+              "media": {
+                "src": "https://open.spotify.com/track/4MjDJD8cW7iVeWInc2Bdyj",
+                "kind": "audio",
+                "startSec": 90
+              }
+            }
+          }
+        },
+        {
+          "id": "q46",
+          "prompt": {
+            "media": {
+              "src": "https://drive.google.com/file/d/12cyqYeihdgRifereBkikgHEBIz84CDcB/view",
+              "kind": "audio",
+              "startSec": 30
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "JAY-Z, Kanye West - N*ggas in Paris",
+              "media": {
+                "src": "https://open.spotify.com/track/1auxYwYrFRqZP7t3s7w4um",
+                "kind": "audio",
+                "startSec": 74
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r7",
+      "title": "Угадай трек по концовке - распознай песню и назови ее исполнителя",
+      "questions": [
+        {
+          "id": "q18",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/2bfGNzdiRa1jXZRdfssSzR",
+              "kind": "audio",
+              "startSec": 217
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Gorillaz - Dirty Harry",
+              "media": {
+                "src": "https://open.spotify.com/track/2bfGNzdiRa1jXZRdfssSzR",
+                "kind": "audio",
+                "startSec": 47
+              }
+            }
+          }
+        },
+        {
+          "id": "q43",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/7efTNoBgYZ3IsB8wpP1f7R",
+              "kind": "audio",
+              "startSec": 280
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Florence + The Machine - Spectrum (Say My Name)",
+              "media": {
+                "src": "https://open.spotify.com/track/7efTNoBgYZ3IsB8wpP1f7R",
+                "kind": "audio",
+                "startSec": 51
+              }
+            }
+          }
+        },
+        {
+          "id": "q47",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/3w6cfrjjDyB5V4FJlZyIPJ",
+              "kind": "audio",
+              "startSec": 202
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Bahh Tee - Сумерки",
+              "media": {
+                "src": "https://open.spotify.com/track/3w6cfrjjDyB5V4FJlZyIPJ",
+                "kind": "audio",
+                "startSec": 12
+              }
+            }
+          }
+        },
+        {
+          "id": "q62",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/6zIHlEE361CkjZvEreU6vZ",
+              "kind": "audio",
+              "startSec": 255
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Алла Пугачева - Кафе танцующих огней",
+              "media": {
+                "src": "https://open.spotify.com/track/6zIHlEE361CkjZvEreU6vZ",
+                "kind": "audio",
+                "startSec": 73
+              }
+            }
+          }
+        },
+        {
+          "id": "q63",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/0p4K4Io5v5PMqTacwd38gl",
+              "kind": "audio",
+              "startSec": 190
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Мумий Тролль - Невеста?",
+              "media": {
+                "src": "https://open.spotify.com/track/0p4K4Io5v5PMqTacwd38gl",
+                "kind": "audio",
+                "startSec": 47
+              }
+            }
+          }
+        },
+        {
+          "id": "q64",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/1kCiHOzmM7kSOgiYKzBi3O",
+              "kind": "audio",
+              "startSec": 198
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Kristina Si - Хочу",
+              "media": {
+                "src": "https://open.spotify.com/track/1kCiHOzmM7kSOgiYKzBi3O",
+                "kind": "audio",
+                "startSec": 9
+              }
+            }
+          }
+        },
+        {
+          "id": "q65",
+          "clipFromEnd": true,
+          "prompt": {
+            "media": {
+              "src": "https://open.spotify.com/track/36Hwcla06Q5BCr59CL0sBp",
+              "kind": "audio",
+              "startSec": 225
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "50 Cent, Justin Timberlake - Ayo Technology",
+              "media": {
+                "src": "https://open.spotify.com/track/36Hwcla06Q5BCr59CL0sBp",
+                "kind": "audio",
+                "startSec": 69
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r8",
+      "title": "Разное - послушай песню, прочитай вопрос и правильно ответь на него",
+      "questions": [
+        {
+          "id": "q7",
+          "prompt": {
+            "text": "Назовите кавер на какую песню играет",
+            "media": {
+              "src": "https://open.spotify.com/track/6Sgqy8UjLO2ucKaw3hElBT",
+              "kind": "audio",
+              "startSec": 38,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Kylie Minogue - Love at First Sight",
+              "media": {
+                "src": "https://open.spotify.com/track/0NMUFQdEFjftg0BQnyZCsh",
+                "kind": "audio",
+                "startSec": 53
+              }
+            }
+          }
+        },
+        {
+          "id": "q8",
+          "prompt": {
+            "text": "Назовите число в названии исполнителя трека",
+            "media": {
+              "src": "https://open.spotify.com/track/0kl6Ozan3fuUdCl6TlB15v",
+              "kind": "audio",
+              "startSec": 29,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "50",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "52",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "54",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "55",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/0kl6Ozan3fuUdCl6TlB15v",
+                "kind": "audio",
+                "startSec": 87
+              }
+            }
+          }
+        },
+        {
+          "id": "q15",
+          "prompt": {
+            "text": "Назовите оригинальный трек из которого взят этот сэмпл",
+            "media": {
+              "src": "https://open.spotify.com/track/5bkfPKnHLi6AUP3fJA5Xf5",
+              "kind": "audio",
+              "startSec": 31
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "The Cranberries - Empty",
+              "media": {
+                "src": "https://open.spotify.com/track/5kXxYIVOQeERF8SuP7ASDW",
+                "kind": "audio",
+                "startSec": 116
+              }
+            }
+          }
+        },
+        {
+          "id": "q34",
+          "prompt": {
+            "text": "В какой стране родился исполнитель?",
+            "media": {
+              "src": "https://open.spotify.com/track/3gK8IJP0obGjySltFRoOPI",
+              "kind": "audio",
+              "startSec": 114
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Франция",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "Люксембург",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "Бельгия",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "Монако",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "media": {
+                "src": "https://open.spotify.com/track/3gK8IJP0obGjySltFRoOPI",
+                "kind": "audio",
+                "startSec": 122
+              }
+            }
+          }
+        },
+        {
+          "id": "q37",
+          "prompt": {
+            "text": "Что изображено на обложке альбома?",
+            "media": {
+              "src": "https://open.spotify.com/track/0vFOzaXqZHahrZp6enQwQb",
+              "kind": "audio",
+              "startSec": 35,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              {
+                "id": "a",
+                "text": "стена из белого кирпича",
+                "correct": false
+              },
+              {
+                "id": "b",
+                "text": "корова",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "text": "треугольная призма",
+                "correct": true
+              },
+              {
+                "id": "d",
+                "text": "завод",
+                "correct": false
+              }
+            ],
+            "reveal": {
+              "text": "Pink Floyd - The Dark Side of the Moon",
+              "media": {
+                "src": "https://m.media-amazon.com/images/I/51UtWpxbNYL.jpg",
+                "kind": "image"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

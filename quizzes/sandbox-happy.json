@@ -1,0 +1,163 @@
+{
+  "id": "sandbox-happy",
+  "title": "Песочница: обычный прогон",
+  "theme": "party",
+  "rounds": [
+    {
+      "id": "r1",
+      "title": "Картинка",
+      "questions": [
+        {
+          "id": "h-r1-01",
+          "prompt": {
+            "text": "Что изображено на картинке?",
+            "media": {
+              "src": "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png",
+              "kind": "image"
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": { "text": "Демонстрация прозрачности PNG" }
+          }
+        },
+        {
+          "id": "h-r1-02",
+          "prompt": {
+            "text": "Сколько будет 2 + 2?"
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              { "id": "a", "text": "3", "correct": false },
+              { "id": "b", "text": "4", "correct": true },
+              { "id": "c", "text": "5", "correct": false },
+              { "id": "d", "text": "22", "correct": false }
+            ],
+            "reveal": { "text": "4" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Звук и видео",
+      "clipDurationSec": 3,
+      "questions": [
+        {
+          "id": "h-r2-01",
+          "prompt": {
+            "text": "Что звучит во фрагменте?",
+            "media": {
+              "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/C_major_scale.ogg",
+              "kind": "audio",
+              "startSec": 0,
+              "clipDurationSec": 10
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": { "text": "Гамма до мажор" }
+          }
+        },
+        {
+          "id": "h-r2-02",
+          "prompt": {
+            "text": "Какой ролик играет?",
+            "media": {
+              "src": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+              "kind": "video",
+              "startSec": 0
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Тестовый ролик YouTube",
+              "media": {
+                "src": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+                "kind": "video",
+                "startSec": 0,
+                "endSec": 12
+              }
+            }
+          }
+        },
+        {
+          "id": "h-r2-03",
+          "prompt": {
+            "media": {
+              "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+              "kind": "video",
+              "startSec": 0
+            }
+          },
+          "answer": {
+            "mode": "choices",
+            "choices": [
+              { "id": "a", "text": "Цветок", "correct": true },
+              { "id": "b", "text": "Машина", "correct": false }
+            ],
+            "reveal": {
+              "text": "Цветок",
+              "media": {
+                "src": "https://www.w3schools.com/html/mov_bbb.mp4",
+                "kind": "video",
+                "startSec": 2
+              }
+            }
+          }
+        },
+        {
+          "id": "h-r2-04",
+          "clipFromEnd": true,
+          "prompt": {
+            "text": "Что звучит с конца фрагмента?",
+            "media": {
+              "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/C_major_scale.ogg",
+              "kind": "audio",
+              "startSec": 5,
+              "clipDurationSec": 1
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Гамма до мажор, окно до 5-й секунды",
+              "media": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/C_major_scale.ogg",
+                "kind": "audio",
+                "startSec": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "h-r2-05",
+          "hideClipLadder": true,
+          "prompt": {
+            "text": "Какой фрагмент играет без кнопок длительности?",
+            "media": {
+              "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/C_major_scale.ogg",
+              "kind": "audio",
+              "startSec": 1,
+              "endSec": 4
+            }
+          },
+          "answer": {
+            "mode": "reveal",
+            "reveal": {
+              "text": "Гамма до мажор, окно 1–4 с",
+              "media": {
+                "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/C_major_scale.ogg",
+                "kind": "audio",
+                "startSec": 1,
+                "endSec": 4
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

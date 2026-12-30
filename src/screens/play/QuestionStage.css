@@ -1,0 +1,48 @@
+.question-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-media {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-media .media-image,
+.question-media video,
+.question-media .youtube-host,
+.question-media .media-error,
+.question-media .spotify-stage,
+.question-media .spotify-stage-message,
+.question-media .auth-reconnect,
+.question-media .auth-stage-message {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.question-media .youtube-host {
+  width: 100%;
+  height: 100%;
+}
+
+.question-text {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+}
+
+.question-stage.has-media .question-text {
+  flex: 0 1 auto;
+  max-height: 24vh;
+}

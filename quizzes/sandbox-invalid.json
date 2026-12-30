@@ -1,0 +1,11 @@
+{
+  "id": "sandbox-invalid",
+  "title": "Песочница: ломаная схема",
+  "rounds": [
+    {
+      "id": "r1",
+      "title": "Нет вопросов",
+      "questions": []
+    }
+  ]
+}
