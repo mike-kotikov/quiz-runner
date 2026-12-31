@@ -1,7 +1,0 @@
-.spotify-stage {
-  width: min(100%, 720px);
-  min-height: 120px;
-  border-radius: 18px;
-  background: var(--media-frame);
-}
-

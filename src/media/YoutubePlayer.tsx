@@ -8,7 +8,10 @@ type YoutubePlayerProps = {
   playToken: number
   paused: boolean
   onError: () => void
+  onEnded: () => void
 }
+
+const YOUTUBE_ENDED = 0
 
 export function YoutubePlayer({
   videoId,
@@ -17,14 +20,21 @@ export function YoutubePlayer({
   playToken,
   paused,
   onError,
+  onEnded,
 }: YoutubePlayerProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const playerRef = useRef<YoutubePlayerApi | null>(null)
   const pausedRef = useRef(paused)
+  const onEndedRef = useRef(onEnded)
+  const endedRef = useRef(false)
 
   useEffect(() => {
     pausedRef.current = paused
   }, [paused])
+
+  useEffect(() => {
+    onEndedRef.current = onEnded
+  }, [onEnded])
 
   useEffect(() => {
     const player = playerRef.current
@@ -34,6 +44,10 @@ export function YoutubePlayer({
 
     if (paused) {
       player.pauseVideo()
+      return
+    }
+
+    if (endedRef.current) {
       return
     }
 
@@ -48,9 +62,37 @@ export function YoutubePlayer({
 
     let destroyed = false
     let player: YoutubePlayerApi | null = null
+    let timer = 0
+    endedRef.current = false
 
     const mount = document.createElement('div')
     host.replaceChildren(mount)
+
+    function notifyEnded() {
+      if (endedRef.current || destroyed) {
+        return
+      }
+
+      endedRef.current = true
+      playerRef.current?.pauseVideo()
+      onEndedRef.current()
+    }
+
+    function stopAtEnd() {
+      const current = playerRef.current
+      if (!current || destroyed || endedRef.current) {
+        return
+      }
+
+      if (current.getPlayerState() === YOUTUBE_ENDED) {
+        notifyEnded()
+        return
+      }
+
+      if (endSec !== undefined && current.getCurrentTime() >= endSec) {
+        notifyEnded()
+      }
+    }
 
     loadYoutubeApi()
       .then((youtube) => {
@@ -80,16 +122,25 @@ export function YoutubePlayer({
                 event.target.pauseVideo()
               }
             },
+            onStateChange: (event) => {
+              if (event.data === youtube.PlayerState.ENDED || event.data === YOUTUBE_ENDED) {
+                notifyEnded()
+              }
+            },
             onError,
           },
         })
+        timer = window.setInterval(stopAtEnd, 100)
       })
       .catch(onError)
 
     return () => {
       destroyed = true
+      window.clearInterval(timer)
       playerRef.current = null
       try {
+        player?.pauseVideo()
+        player?.stopVideo()
         player?.destroy()
       } catch {
         // YouTube already detached the iframe.

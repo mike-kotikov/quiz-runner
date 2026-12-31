@@ -44,6 +44,7 @@ export type RoundSequence = 'paired' | 'questionsFirst'
 export type Round = {
   id: string
   title: string
+  name?: string
   sequence?: RoundSequence
   clipLadderSec?: number[]
   clipDurationSec?: number

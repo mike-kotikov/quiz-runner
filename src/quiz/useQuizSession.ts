@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { clampStepIndex } from '@/quiz/playPath'
 import {
   advanceSession,
   createSession,
   extendClip,
   goBack,
+  jumpToStep,
   replayMedia,
   selectChoice,
   selectClipDuration,
@@ -52,6 +53,13 @@ export function useQuizSession(
     setSession(goBack(session))
   }
 
+  const jumpTo = useCallback(
+    (stepIndex: number) => {
+      setSession((current) => jumpToStep(current, clampStepIndex(stepIndex, stepCount)))
+    },
+    [stepCount],
+  )
+
   function replay() {
     setSession(replayMedia(session))
   }
@@ -72,7 +80,7 @@ export function useQuizSession(
     setSession(createSession())
   }
 
-  return { session, advance, back, replay, chooseDuration, extend, choose, restart }
+  return { session, advance, back, replay, chooseDuration, extend, choose, jumpTo, restart }
 }
 
 export function clearPersistedQuizSession(quizId: string): void {

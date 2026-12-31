@@ -9,9 +9,18 @@ type QuestionStageProps = {
   endSec?: number
   playToken: number
   paused: boolean
+  onEnded: () => void
 }
 
-export function QuestionStage({ text, media, startSec, endSec, playToken, paused }: QuestionStageProps) {
+export function QuestionStage({
+  text,
+  media,
+  startSec,
+  endSec,
+  playToken,
+  paused,
+  onEnded,
+}: QuestionStageProps) {
   return (
     <section className={media ? 'question-stage has-media' : 'question-stage'}>
       {media ? (
@@ -22,6 +31,7 @@ export function QuestionStage({ text, media, startSec, endSec, playToken, paused
             endSec={endSec}
             playToken={playToken}
             paused={paused}
+            onEnded={onEnded}
           />
         </div>
       ) : null}

@@ -1,10 +1,11 @@
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { findQuizById } from '@/content/loadQuizCatalog'
 import { PlayScreen } from '@/screens/play/PlayScreen'
 
 export function QuizRoute() {
   const { quizId } = useParams()
-  const card = quizId ? findQuizById(quizId) : undefined
+  const card = useMemo(() => (quizId ? findQuizById(quizId) : undefined), [quizId])
 
   if (!card || card.status !== 'ready') {
     return (

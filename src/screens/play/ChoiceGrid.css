@@ -32,3 +32,21 @@
   border-color: var(--accent);
   color: var(--accent-ink);
 }
+
+.choice-correct {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.choice-wrong {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.choice-grid .choice-tile[aria-disabled='true'] {
+  cursor: default;
+}

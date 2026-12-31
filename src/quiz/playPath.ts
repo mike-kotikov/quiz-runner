@@ -4,6 +4,7 @@ export type PlayLocation =
   | { kind: 'start' }
   | { kind: 'question'; questionNumber: number }
   | { kind: 'answer'; questionNumber: number }
+  | { kind: 'roundIntro'; roundNumber: number }
   | { kind: 'answersIntro'; roundNumber: number }
   | { kind: 'invalid' }
 
@@ -14,6 +15,10 @@ export function pathForPlayStep(quizId: string, step: PlayStep): string {
 
   if (step.kind === 'answer') {
     return `/quiz/${quizId}/q/${step.questionNumber}/answer`
+  }
+
+  if (step.kind === 'roundIntro') {
+    return `/quiz/${quizId}/r/${step.roundNumber}`
   }
 
   return `/quiz/${quizId}/r/${step.roundNumber}/answers`
@@ -46,6 +51,13 @@ export function parsePlayPath(pathname: string, quizId: string): PlayLocation {
     return questionNumber === null
       ? { kind: 'invalid' }
       : { kind: 'answer', questionNumber }
+  }
+
+  if (parts[0] === 'r' && parts.length === 2) {
+    const roundNumber = parsePositiveInt(parts[1])
+    return roundNumber === null
+      ? { kind: 'invalid' }
+      : { kind: 'roundIntro', roundNumber }
   }
 
   if (parts[0] === 'r' && parts[2] === 'answers' && parts.length === 3) {
@@ -83,6 +95,10 @@ function stepMatchesLocation(
   step: PlayStep,
   location: Exclude<PlayLocation, { kind: 'start' | 'invalid' }>,
 ): boolean {
+  if (location.kind === 'roundIntro') {
+    return step.kind === 'roundIntro' && step.roundNumber === location.roundNumber
+  }
+
   if (location.kind === 'answersIntro') {
     return step.kind === 'answersIntro' && step.roundNumber === location.roundNumber
   }

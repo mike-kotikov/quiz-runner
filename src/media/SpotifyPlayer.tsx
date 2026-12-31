@@ -9,13 +9,15 @@ import {
   startSpotifyLogin,
 } from '@/media/spotifyAuth'
 import {
+  bumpSpotifyPlaybackEpoch,
   ensureSpotifyPlayer,
   hadSpotifyAccountError,
+  pauseSpotifyPlayback,
   readSpotifyProduct,
   startSpotifyTrack,
   type SpotifyPlayerHandle,
 } from '@/media/spotifyPlaybackApi'
-import './SpotifyPlayer.css'
+import { stopActivePlayback } from '@/media/stopPlayback'
 
 type SpotifyPlayerProps = {
   uri: string
@@ -24,6 +26,7 @@ type SpotifyPlayerProps = {
   playToken: number
   paused: boolean
   onError: () => void
+  onEnded: () => void
 }
 
 type SpotifyView =
@@ -42,16 +45,23 @@ export function SpotifyPlayer({
   playToken,
   paused,
   onError,
+  onEnded,
 }: SpotifyPlayerProps) {
   const [view, setView] = useState<SpotifyView>('checking')
   const [authError, setAuthError] = useState<string | null>(null)
   const playerRef = useRef<SpotifyPlayerHandle | null>(null)
   const pausedRef = useRef(paused)
+  const onEndedRef = useRef(onEnded)
+  const endedRef = useRef(false)
   const playbackGen = useRef(0)
 
   useEffect(() => {
     pausedRef.current = paused
   }, [paused])
+
+  useEffect(() => {
+    onEndedRef.current = onEnded
+  }, [onEnded])
 
   useEffect(() => {
     let cancelled = false
@@ -117,6 +127,7 @@ export function SpotifyPlayer({
         }
 
         setView('failed')
+        stopActivePlayback()
         onError()
       }
     }
@@ -124,6 +135,7 @@ export function SpotifyPlayer({
     void prepare()
     return () => {
       cancelled = true
+      pauseSpotifyPlayback()
     }
   }, [onError])
 
@@ -141,6 +153,17 @@ export function SpotifyPlayer({
     playbackGen.current = generation
     let stopped = false
     let timer = 0
+    endedRef.current = false
+
+    function notifyEnded() {
+      if (endedRef.current || stopped || playbackGen.current !== generation) {
+        return
+      }
+
+      endedRef.current = true
+      pauseSpotifyPlayback()
+      onEndedRef.current()
+    }
 
     async function playClip() {
       const connected = await ensureSpotifyPlayer()
@@ -161,16 +184,23 @@ export function SpotifyPlayer({
 
       if (result === 'premium-required') {
         setView('need-premium')
+        pauseSpotifyPlayback()
         return
       }
 
       if (result === 'unauthorized') {
         setView('need-login')
+        pauseSpotifyPlayback()
+        return
+      }
+
+      if (result === 'stale') {
         return
       }
 
       if (result !== 'ok') {
         setView('failed')
+        stopActivePlayback()
         onError()
         return
       }
@@ -182,17 +212,21 @@ export function SpotifyPlayer({
 
     function stopAtEnd() {
       const current = playerRef.current
-      if (!current || endSec === undefined) {
+      if (!current || endedRef.current) {
         return
       }
 
       void current.getCurrentState().then((state) => {
-        if (!state || stopped || playbackGen.current !== generation) {
+        if (!state || stopped || playbackGen.current !== generation || endedRef.current) {
           return
         }
 
-        if (state.position >= endSec * 1000) {
-          void current.pause()
+        const reachedClipEnd = endSec !== undefined && state.position >= endSec * 1000
+        const reachedTrackEnd =
+          endSec === undefined && state.duration > 0 && state.position >= state.duration - 250
+
+        if (reachedClipEnd || reachedTrackEnd) {
+          notifyEnded()
         }
       })
     }
@@ -203,7 +237,8 @@ export function SpotifyPlayer({
     return () => {
       stopped = true
       window.clearInterval(timer)
-      void player.pause()
+      bumpSpotifyPlaybackEpoch()
+      pauseSpotifyPlayback()
     }
   }, [endSec, onError, playToken, startSec, uri, view])
 
@@ -215,6 +250,10 @@ export function SpotifyPlayer({
 
     if (paused) {
       void player.pause()
+      return
+    }
+
+    if (endedRef.current) {
       return
     }
 
@@ -264,7 +303,7 @@ export function SpotifyPlayer({
     return <p className="media-error">Не удалось открыть медиа</p>
   }
 
-  return <div className="spotify-stage" aria-hidden="true" />
+  return null
 }
 
 function isLocalHostName(hostname: string): boolean {

@@ -2,6 +2,9 @@ type YoutubePlayer = {
   destroy: () => void
   pauseVideo: () => void
   playVideo: () => void
+  stopVideo: () => void
+  getCurrentTime: () => number
+  getPlayerState: () => number
   loadVideoById: (options: {
     videoId: string
     startSeconds?: number
@@ -14,12 +17,20 @@ type YoutubePlayerOptions = {
   playerVars?: Record<string, number | string>
   events?: {
     onReady?: (event: { target: YoutubePlayer }) => void
+    onStateChange?: (event: { data: number; target: YoutubePlayer }) => void
     onError?: () => void
   }
 }
 
 type YoutubeNamespace = {
   Player: new (element: HTMLElement, options: YoutubePlayerOptions) => YoutubePlayer
+  PlayerState: {
+    ENDED: number
+    PLAYING: number
+    PAUSED: number
+    BUFFERING: number
+    CUED: number
+  }
 }
 
 declare global {

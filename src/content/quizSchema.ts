@@ -86,6 +86,7 @@ export const quizSchema = z.object({
       z.object({
         id: textSchema.min(1),
         title: textSchema.min(1),
+        name: textSchema.min(1).optional(),
         sequence: z.enum(['paired', 'questionsFirst']).optional(),
         clipLadderSec: z.array(z.number().positive()).optional(),
         clipDurationSec: clipDurationSchema.optional(),

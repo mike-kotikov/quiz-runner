@@ -14,6 +14,7 @@ export function AppRouter() {
         <Route path="/quiz/:quizId/end" element={<QuizEndRoute />} />
         <Route path="/quiz/:quizId/q/:questionNumber" element={<QuizRoute />} />
         <Route path="/quiz/:quizId/q/:questionNumber/answer" element={<QuizRoute />} />
+        <Route path="/quiz/:quizId/r/:roundNumber" element={<QuizRoute />} />
         <Route path="/quiz/:quizId/r/:roundNumber/answers" element={<QuizRoute />} />
         <Route path="/quiz/:quizId/*" element={<QuizRoute />} />
       </Routes>

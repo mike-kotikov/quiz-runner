@@ -8,11 +8,27 @@ type FilePlayerProps = {
   playToken: number
   paused: boolean
   onError: () => void
+  onEnded: () => void
 }
 
-export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onError }: FilePlayerProps) {
+export function FilePlayer({
+  src,
+  kind,
+  startSec,
+  endSec,
+  playToken,
+  paused,
+  onError,
+  onEnded,
+}: FilePlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const onEndedRef = useRef(onEnded)
+  const endedRef = useRef(false)
+
+  useEffect(() => {
+    onEndedRef.current = onEnded
+  }, [onEnded])
 
   useEffect(() => {
     const element = kind === 'audio' ? audioRef.current : videoRef.current
@@ -20,13 +36,30 @@ export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onE
       return
     }
 
-    function stopAtEnd() {
-      if (!element || endSec === undefined) {
+    endedRef.current = false
+
+    function notifyEnded() {
+      if (endedRef.current) {
         return
       }
 
-      if (element.currentTime >= endSec) {
-        element.pause()
+      endedRef.current = true
+      element?.pause()
+      onEndedRef.current()
+    }
+
+    function stopAtEnd() {
+      if (!element) {
+        return
+      }
+
+      if (endSec !== undefined && element.currentTime >= endSec) {
+        notifyEnded()
+        return
+      }
+
+      if (element.ended) {
+        notifyEnded()
       }
     }
 
@@ -35,6 +68,7 @@ export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onE
         return
       }
 
+      endedRef.current = false
       element.currentTime = startSec
       void element.play().catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'NotAllowedError') {
@@ -45,6 +79,7 @@ export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onE
 
     element.addEventListener('loadedmetadata', startPlayback)
     element.addEventListener('timeupdate', stopAtEnd)
+    element.addEventListener('ended', notifyEnded)
     if (element.readyState >= 1) {
       startPlayback()
     }
@@ -53,6 +88,7 @@ export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onE
       element.pause()
       element.removeEventListener('loadedmetadata', startPlayback)
       element.removeEventListener('timeupdate', stopAtEnd)
+      element.removeEventListener('ended', notifyEnded)
     }
   }, [src, kind, startSec, endSec, playToken, onError])
 
@@ -64,6 +100,10 @@ export function FilePlayer({ src, kind, startSec, endSec, playToken, paused, onE
 
     if (paused) {
       element.pause()
+      return
+    }
+
+    if (endedRef.current) {
       return
     }
 

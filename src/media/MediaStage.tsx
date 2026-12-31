@@ -6,6 +6,7 @@ import { ImageView } from '@/media/ImageView'
 import { mediaKind } from '@/media/mediaKind'
 import { resolveMediaSrc } from '@/media/resolveMediaSrc'
 import { SpotifyPlayer } from '@/media/SpotifyPlayer'
+import { stopActivePlayback } from '@/media/stopPlayback'
 import { YoutubePlayer } from '@/media/YoutubePlayer'
 import './MediaStage.css'
 
@@ -15,13 +16,17 @@ type MediaStageProps = {
   endSec?: number
   playToken: number
   paused: boolean
+  onEnded: () => void
 }
 
-export function MediaStage({ media, startSec, endSec, playToken, paused }: MediaStageProps) {
+export function MediaStage({ media, startSec, endSec, playToken, paused, onEnded }: MediaStageProps) {
   const mediaKey = `${media.src}:${playToken}`
   const [failureKey, setFailureKey] = useState<string | null>(null)
   const failed = failureKey === mediaKey
-  const reportError = useCallback(() => setFailureKey(mediaKey), [mediaKey])
+  const reportError = useCallback(() => {
+    stopActivePlayback()
+    setFailureKey(mediaKey)
+  }, [mediaKey])
   const resolved = resolveMediaSrc(media.src)
   const kind = mediaKind(media)
 
@@ -38,6 +43,7 @@ export function MediaStage({ media, startSec, endSec, playToken, paused }: Media
         playToken={playToken}
         paused={paused}
         onError={reportError}
+        onEnded={onEnded}
       />
     )
   }
@@ -51,6 +57,7 @@ export function MediaStage({ media, startSec, endSec, playToken, paused }: Media
         playToken={playToken}
         paused={paused}
         onError={reportError}
+        onEnded={onEnded}
       />
     )
   }
@@ -69,6 +76,7 @@ export function MediaStage({ media, startSec, endSec, playToken, paused }: Media
         playToken={playToken}
         paused={paused}
         onError={reportError}
+        onEnded={onEnded}
       />
     )
   }
@@ -86,6 +94,7 @@ export function MediaStage({ media, startSec, endSec, playToken, paused }: Media
       playToken={playToken}
       paused={paused}
       onError={reportError}
+      onEnded={onEnded}
     />
   )
 }

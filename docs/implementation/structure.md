@@ -69,7 +69,9 @@ src/
     play/
       PlayScreen.tsx
       QuestionStage.tsx
+      RoundIntroStage.tsx
       ChoiceGrid.tsx
+      ConfettiBurst.tsx
       PlayControls.tsx
       ConfirmLeaveDialog.tsx
     end/

@@ -51,6 +51,21 @@ let apiPromise: Promise<SpotifyNamespace> | null = null
 let playerPromise: Promise<ConnectedSpotifyPlayer> | null = null
 let connectedPlayer: ConnectedSpotifyPlayer | null = null
 let accountError = false
+let commandChain: Promise<void> = Promise.resolve()
+let playbackEpoch = 0
+
+export function bumpSpotifyPlaybackEpoch(): void {
+  playbackEpoch += 1
+}
+
+function enqueueSpotifyCommand<T>(command: () => Promise<T>): Promise<T> {
+  const run = commandChain.then(command, command)
+  commandChain = run.then(
+    () => undefined,
+    () => undefined,
+  )
+  return run
+}
 
 export function loadSpotifyPlaybackSdk(): Promise<SpotifyNamespace> {
   if (window.Spotify?.Player) {
@@ -94,6 +109,12 @@ export function disconnectSpotifyPlayer(): void {
   accountError = false
 }
 
+export function pauseSpotifyPlayback(): void {
+  void enqueueSpotifyCommand(async () => {
+    await connectedPlayer?.player.pause()
+  })
+}
+
 export async function ensureSpotifyPlayer(): Promise<ConnectedSpotifyPlayer> {
   if (connectedPlayer) {
     return connectedPlayer
@@ -118,48 +139,61 @@ export async function startSpotifyTrack({
   deviceId: string
   uri: string
   positionMs: number
-}): Promise<'ok' | 'premium-required' | 'unauthorized' | 'failed'> {
-  const token = await getSpotifyAccessToken()
-  if (!token) {
-    return 'unauthorized'
-  }
-
-  for (let attempt = 0; attempt < 4; attempt += 1) {
-    const response = await fetch(
-      `https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`,
-      {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          uris: [uri],
-          position_ms: Math.max(0, Math.round(positionMs)),
-        }),
-      },
-    )
-
-    if (response.ok || response.status === 204) {
-      return 'ok'
-    }
-
-    if (response.status === 401) {
+}): Promise<'ok' | 'premium-required' | 'unauthorized' | 'failed' | 'stale'> {
+  return enqueueSpotifyCommand(async () => {
+    const epoch = playbackEpoch
+    const token = await getSpotifyAccessToken()
+    if (!token) {
       return 'unauthorized'
     }
 
-    if (response.status === 403) {
-      return 'premium-required'
+    if (epoch !== playbackEpoch) {
+      await connectedPlayer?.player.pause()
+      return 'stale'
     }
 
-    if (response.status !== 404 || attempt === 3) {
-      return 'failed'
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const response = await fetch(
+        `https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`,
+        {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            uris: [uri],
+            position_ms: Math.max(0, Math.round(positionMs)),
+          }),
+        },
+      )
+
+      if (response.ok || response.status === 204) {
+        if (epoch !== playbackEpoch) {
+          await connectedPlayer?.player.pause()
+          return 'stale'
+        }
+
+        return 'ok'
+      }
+
+      if (response.status === 401) {
+        return 'unauthorized'
+      }
+
+      if (response.status === 403) {
+        return 'premium-required'
+      }
+
+      if (response.status !== 404 || attempt === 3) {
+        return 'failed'
+      }
+
+      await wait(250)
     }
 
-    await wait(250)
-  }
-
-  return 'failed'
+    return 'failed'
+  })
 }
 
 export async function readSpotifyProduct(): Promise<'premium' | 'not-premium' | 'unknown' | 'logged-out'> {

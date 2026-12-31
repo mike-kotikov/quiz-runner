@@ -14,12 +14,14 @@
   justify-content: center;
 }
 
+.question-media:empty {
+  display: none;
+}
+
 .question-media .media-image,
 .question-media video,
 .question-media .youtube-host,
 .question-media .media-error,
-.question-media .spotify-stage,
-.question-media .spotify-stage-message,
 .question-media .auth-reconnect,
 .question-media .auth-stage-message {
   max-width: 100%;

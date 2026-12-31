@@ -10,7 +10,14 @@ export type PlayQuestion = {
 export type PlayStep =
   | ({ kind: 'question' } & PlayQuestion)
   | ({ kind: 'answer' } & PlayQuestion)
+  | { kind: 'roundIntro'; round: Round; roundNumber: number }
   | { kind: 'answersIntro'; round: Round; roundNumber: number }
+
+export function isIntroPlayStep(
+  step: PlayStep | undefined,
+): step is Extract<PlayStep, { kind: 'roundIntro' | 'answersIntro' }> {
+  return step?.kind === 'roundIntro' || step?.kind === 'answersIntro'
+}
 
 export function buildPlaySteps(quiz: Quiz): PlayStep[] {
   const steps: PlayStep[] = []
@@ -22,6 +29,8 @@ export function buildPlaySteps(quiz: Quiz): PlayStep[] {
       questionNumber += 1
       return { round, question, questionNumber, roundNumber }
     })
+
+    steps.push({ kind: 'roundIntro', round, roundNumber })
 
     if (round.sequence === 'questionsFirst') {
       questions.forEach((item) => steps.push({ kind: 'question', ...item }))

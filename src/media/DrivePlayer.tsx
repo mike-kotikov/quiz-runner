@@ -12,6 +12,7 @@ import {
 } from '@/media/googleAuth'
 import { downloadDriveFile } from '@/media/driveFile'
 import { AuthReconnectPrompt } from '@/media/AuthReconnectPrompt'
+import { stopActivePlayback } from '@/media/stopPlayback'
 
 type DrivePlayerProps = {
   fileId: string
@@ -21,6 +22,7 @@ type DrivePlayerProps = {
   playToken: number
   paused: boolean
   onError: () => void
+  onEnded: () => void
 }
 
 type DriveView = 'checking' | 'missing-client-id' | 'need-login' | 'loading' | 'ready' | 'failed'
@@ -33,6 +35,7 @@ export function DrivePlayer({
   playToken,
   paused,
   onError,
+  onEnded,
 }: DrivePlayerProps) {
   const [view, setView] = useState<DriveView>('checking')
   const [authError, setAuthError] = useState<string | null>(null)
@@ -96,6 +99,7 @@ export function DrivePlayer({
         }
 
         setView('failed')
+        stopActivePlayback()
         onError()
         return
       }
@@ -155,6 +159,7 @@ export function DrivePlayer({
       playToken={playToken}
       paused={paused}
       onError={onError}
+      onEnded={onEnded}
     />
   )
 }

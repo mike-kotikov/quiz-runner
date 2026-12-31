@@ -42,6 +42,14 @@ export function goBack(session: QuizSession): QuizSession {
   return moveTo(session, session.stepIndex - 1)
 }
 
+export function jumpToStep(session: QuizSession, stepIndex: number): QuizSession {
+  if (session.stepIndex === stepIndex) {
+    return session
+  }
+
+  return moveTo(session, stepIndex)
+}
+
 export function selectChoice(
   session: QuizSession,
   questionId: string,

@@ -1,4 +1,5 @@
 .play-screen {
+  position: relative;
   height: 100dvh;
   padding: 16px;
   display: flex;
@@ -57,4 +58,24 @@
 
 .play-advance {
   justify-self: end;
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.play-advance-sizer,
+.play-advance-label {
+  grid-area: 1 / 1;
+}
+
+.play-advance-sizer {
+  display: grid;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.play-advance-sizer span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
 }
