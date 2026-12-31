@@ -40,3 +40,34 @@ export function resolveClipWindow({
 
   return { startSec: windowStart }
 }
+
+const CLIP_START_TOLERANCE_SEC = 0.35
+const CLIP_START_WINDOW_SEC = 1.5
+
+export function clipWindowHasStarted(
+  positionSec: number,
+  startSec: number,
+  endSec?: number,
+): boolean {
+  if (positionSec + CLIP_START_TOLERANCE_SEC < startSec) {
+    return false
+  }
+
+  if (positionSec <= startSec + CLIP_START_WINDOW_SEC) {
+    return true
+  }
+
+  return endSec !== undefined && positionSec < endSec
+}
+
+export function clipWindowReachedEnd(
+  positionSec: number,
+  endSec?: number,
+  durationSec?: number,
+): boolean {
+  if (endSec !== undefined) {
+    return positionSec >= endSec
+  }
+
+  return durationSec !== undefined && durationSec > 0 && positionSec >= durationSec - 0.25
+}

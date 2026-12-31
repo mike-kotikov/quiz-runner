@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { loadYoutubeApi, type YoutubePlayer as YoutubePlayerApi } from '@/media/youtubeApi'
+import { clipWindowHasStarted, clipWindowReachedEnd } from '@/media/useClipWindow'
 
 type YoutubePlayerProps = {
   videoId: string
@@ -64,6 +65,7 @@ export function YoutubePlayer({
     let player: YoutubePlayerApi | null = null
     let timer = 0
     endedRef.current = false
+    let clipStarted = false
 
     const mount = document.createElement('div')
     host.replaceChildren(mount)
@@ -84,12 +86,21 @@ export function YoutubePlayer({
         return
       }
 
+      const positionSec = current.getCurrentTime()
+      if (!clipStarted) {
+        if (!clipWindowHasStarted(positionSec, startSec, endSec)) {
+          return
+        }
+
+        clipStarted = true
+      }
+
       if (current.getPlayerState() === YOUTUBE_ENDED) {
         notifyEnded()
         return
       }
 
-      if (endSec !== undefined && current.getCurrentTime() >= endSec) {
+      if (clipWindowReachedEnd(positionSec, endSec)) {
         notifyEnded()
       }
     }

@@ -4,6 +4,11 @@ export type SpotifyPlaybackState = {
   paused: boolean
   position: number
   duration: number
+  track_window?: {
+    current_track?: {
+      uri?: string
+    }
+  }
 }
 
 export type SpotifyPlayerHandle = {

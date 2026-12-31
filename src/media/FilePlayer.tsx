@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { clipWindowHasStarted, clipWindowReachedEnd } from '@/media/useClipWindow'
 
 type FilePlayerProps = {
   src: string
@@ -24,11 +25,16 @@ export function FilePlayer({
   const audioRef = useRef<HTMLAudioElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const onEndedRef = useRef(onEnded)
+  const pausedRef = useRef(paused)
   const endedRef = useRef(false)
 
   useEffect(() => {
     onEndedRef.current = onEnded
   }, [onEnded])
+
+  useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
 
   useEffect(() => {
     const element = kind === 'audio' ? audioRef.current : videoRef.current
@@ -37,6 +43,7 @@ export function FilePlayer({
     }
 
     endedRef.current = false
+    let clipStarted = false
 
     function notifyEnded() {
       if (endedRef.current) {
@@ -49,16 +56,19 @@ export function FilePlayer({
     }
 
     function stopAtEnd() {
-      if (!element) {
+      if (!element || endedRef.current || element.seeking) {
         return
       }
 
-      if (endSec !== undefined && element.currentTime >= endSec) {
-        notifyEnded()
-        return
+      if (!clipStarted) {
+        if (!clipWindowHasStarted(element.currentTime, startSec, endSec)) {
+          return
+        }
+
+        clipStarted = true
       }
 
-      if (element.ended) {
+      if (clipWindowReachedEnd(element.currentTime, endSec) || element.ended) {
         notifyEnded()
       }
     }
@@ -69,7 +79,13 @@ export function FilePlayer({
       }
 
       endedRef.current = false
+      clipStarted = false
       element.currentTime = startSec
+      if (pausedRef.current) {
+        element.pause()
+        return
+      }
+
       void element.play().catch((error: unknown) => {
         if (error instanceof DOMException && error.name === 'NotAllowedError') {
           return

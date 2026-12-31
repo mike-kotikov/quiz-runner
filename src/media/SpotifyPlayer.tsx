@@ -15,9 +15,11 @@ import {
   pauseSpotifyPlayback,
   readSpotifyProduct,
   startSpotifyTrack,
+  type SpotifyPlaybackState,
   type SpotifyPlayerHandle,
 } from '@/media/spotifyPlaybackApi'
 import { stopActivePlayback } from '@/media/stopPlayback'
+import { clipWindowHasStarted, clipWindowReachedEnd } from '@/media/useClipWindow'
 
 type SpotifyPlayerProps = {
   uri: string
@@ -154,6 +156,7 @@ export function SpotifyPlayer({
     let stopped = false
     let timer = 0
     endedRef.current = false
+    let clipStarted = false
 
     function notifyEnded() {
       if (endedRef.current || stopped || playbackGen.current !== generation) {
@@ -163,6 +166,11 @@ export function SpotifyPlayer({
       endedRef.current = true
       pauseSpotifyPlayback()
       onEndedRef.current()
+    }
+
+    function trackMatches(state: SpotifyPlaybackState): boolean {
+      const trackUri = state.track_window?.current_track?.uri
+      return trackUri === undefined || trackUri === uri
     }
 
     async function playClip() {
@@ -179,6 +187,7 @@ export function SpotifyPlayer({
         positionMs: startSec * 1000,
       })
       if (stopped || playbackGen.current !== generation) {
+        await connected.player.pause()
         return
       }
 
@@ -205,7 +214,21 @@ export function SpotifyPlayer({
         return
       }
 
-      if (pausedRef.current) {
+      const state = await connected.player.getCurrentState()
+      if (stopped || playbackGen.current !== generation) {
+        await connected.player.pause()
+        return
+      }
+
+      if (state && trackMatches(state)) {
+        const { position } = state
+        const positionSec = position / 1000
+        if (!clipWindowHasStarted(positionSec, startSec, endSec)) {
+          await connected.player.seek(startSec * 1000)
+        }
+      }
+
+      if (endedRef.current || pausedRef.current) {
         await connected.player.pause()
       }
     }
@@ -221,11 +244,22 @@ export function SpotifyPlayer({
           return
         }
 
-        const reachedClipEnd = endSec !== undefined && state.position >= endSec * 1000
-        const reachedTrackEnd =
-          endSec === undefined && state.duration > 0 && state.position >= state.duration - 250
+        if (!trackMatches(state)) {
+          return
+        }
 
-        if (reachedClipEnd || reachedTrackEnd) {
+        const { position, duration } = state
+        const positionSec = position / 1000
+        if (!clipStarted) {
+          if (!clipWindowHasStarted(positionSec, startSec, endSec)) {
+            return
+          }
+
+          clipStarted = true
+        }
+
+        const durationSec = duration > 0 ? duration / 1000 : undefined
+        if (clipWindowReachedEnd(positionSec, endSec, durationSec)) {
           notifyEnded()
         }
       })
@@ -262,13 +296,20 @@ export function SpotifyPlayer({
         return
       }
 
-      if (endSec !== undefined && state.position >= endSec * 1000) {
+      const { track_window: trackWindow, position } = state
+      const trackUri = trackWindow?.current_track?.uri
+      if (trackUri !== undefined && trackUri !== uri) {
+        return
+      }
+
+      const positionSec = position / 1000
+      if (endSec !== undefined && positionSec >= endSec && positionSec + 0.35 >= startSec) {
         return
       }
 
       void player.resume()
     })
-  }, [endSec, paused, view])
+  }, [endSec, paused, startSec, uri, view])
 
   if (view === 'checking') {
     return <p className="auth-stage-message">Подключаем Spotify…</p>
